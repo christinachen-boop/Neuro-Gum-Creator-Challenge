@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Update challenge data</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+  body { font-family: Poppins, system-ui, sans-serif; background: #f4f4fb; color: #14163d; margin: 0; padding: 32px 16px; }
+  .wrap { max-width: 620px; margin: 0 auto; }
+  h1 { color: #181CA4; margin: 0 0 6px; }
+  p { line-height: 1.55; color: #5b5f86; }
+  ol { line-height: 1.7; padding-left: 20px; }
+  .drop { border: 2px dashed #181CA4; border-radius: 18px; background: #fff; padding: 36px 16px; text-align: center; cursor: pointer; margin: 18px 0; }
+  .drop.over { background: #eef0ff; }
+  .card { background: #fff; border-radius: 18px; padding: 18px; margin-top: 14px; }
+  label { font-weight: 600; font-size: 14px; display: block; margin-bottom: 6px; }
+  input[type=date] { font: inherit; padding: 8px 10px; border: 1px solid #ccd; border-radius: 10px; }
+  button { font: inherit; font-weight: 700; background: #181CA4; color: #fff; border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer; margin-top: 14px; }
+  button:disabled { opacity: .4; cursor: default; }
+  .ok { color: #1f9d63; font-weight: 600; }
+  .err { color: #d0384d; font-weight: 600; }
+  code { background: #eef0ff; padding: 2px 6px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Update challenge data</h1>
+  <p>This page turns the TikTok Shop <strong>Transaction Analysis – Creator List</strong> export into the small data file the dashboard reads. Your file is processed only in this browser — nothing is uploaded anywhere, and only handle, GMV and video count are kept.</p>
+  <ol>
+    <li>In TikTok Shop, export the creator list for <strong>Dec 1 → today</strong> (always from the challenge start date).</li>
+    <li>Drop the .xlsx below, check the date, and click <strong>Download creators.json</strong>.</li>
+    <li>In GitHub, open the <code>data</code> folder → <strong>Add file → Upload files</strong> → drop <code>creators.json</code> → <strong>Commit changes</strong>. The site updates in about a minute.</li>
+  </ol>
+
+  <div class="drop" id="drop">Drop the export (.xlsx) here, or click to choose<input type="file" id="file" accept=".xlsx,.xls,.csv" hidden></div>
+
+  <div class="card" id="panel" hidden>
+    <div id="summary"></div>
+    <label for="asof" style="margin-top:12px">Data is through (end date of the export)</label>
+    <input type="date" id="asof">
+    <br><button id="dl" disabled>Download creators.json</button>
+  </div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+let rows = null;
+const num = (v) => { const n = parseFloat(String(v ?? "").replace(/[$,%\s]/g, "")); return isNaN(n) ? null : n; };
+
+function handle(file) {
+  const m = file.name.match(/(\d{8})-(\d{8})/);
+  if (m) $("asof").value = `${m[2].slice(0,4)}-${m[2].slice(4,6)}-${m[2].slice(6,8)}`;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const wb = XLSX.read(e.target.result, { type: "array" });
+      const sheet = wb.Sheets[wb.SheetNames[0]];
+      const grid = XLSX.utils.sheet_to_json(sheet, { header: 1, raw: false, defval: "" });
+      const hi = grid.findIndex((r) => r.some((c) => String(c).trim().toLowerCase() === "creator name"));
+      if (hi < 0) throw new Error('Could not find a "Creator name" column. Is this the Creator List export?');
+      const head = grid[hi].map((c) => String(c).trim().toLowerCase());
+      const iH = head.indexOf("creator name");
+      const iG = head.indexOf("creator-attributed gmv");
+      const iV = head.indexOf("videos");
+      if (iG < 0 || iV < 0) throw new Error('Missing "Creator-attributed GMV" or "Videos" column.');
+      rows = [];
+      let total = 0, skipped = 0;
+      for (const r of grid.slice(hi + 1)) {
+        const h = String(r[iH] || "").trim().replace(/^@+/, "").toLowerCase();
+        const g = num(r[iG]), v = num(r[iV]);
+        if (!h || g === null || v === null) { skipped++; continue; }
+        total++;
+        if (g > 0 || v > 0) rows.push([h, Math.round(g * 100) / 100, Math.round(v)]);
+      }
+      rows.sort((a, b) => b[1] - a[1]);
+      $("summary").innerHTML = `<p class="ok">✓ Read ${total.toLocaleString()} creators — ${rows.length.toLocaleString()} have videos or sales and will be included.</p>`;
+      $("panel").hidden = false; $("dl").disabled = !$("asof").value;
+    } catch (err) {
+      $("panel").hidden = false; $("summary").innerHTML = `<p class="err">${err.message}</p>`; $("dl").disabled = true;
+    }
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+$("drop").onclick = () => $("file").click();
+$("file").onchange = (e) => e.target.files[0] && handle(e.target.files[0]);
+$("drop").ondragover = (e) => { e.preventDefault(); $("drop").classList.add("over"); };
+$("drop").ondragleave = () => $("drop").classList.remove("over");
+$("drop").ondrop = (e) => { e.preventDefault(); $("drop").classList.remove("over"); e.dataTransfer.files[0] && handle(e.dataTransfer.files[0]); };
+$("asof").oninput = () => { $("dl").disabled = !rows || !$("asof").value; };
+$("dl").onclick = () => {
+  const d = new Date($("asof").value + "T12:00:00");
+  const out = { as_of: $("asof").value, period_label: "through " + d.toLocaleDateString("en-US", { month: "short", day: "numeric" }), creators: rows };
+  const blob = new Blob([JSON.stringify(out)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "creators.json"; a.click();
+};
+</script>
+</body>
+</html>

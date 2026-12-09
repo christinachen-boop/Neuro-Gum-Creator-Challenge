@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neuro Creator Challenge — Check Your Progress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="waves" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="hero-inner">
+    <img class="logo" src="assets/neuro-logo-white.png" alt="Neuro">
+    <h1 id="title">Creator Challenge</h1>
+    <p class="dates" id="dates"></p>
+    <div class="chips">
+      <span class="chip" id="product"></span>
+      <span class="chip chip-accent" id="days-left"></span>
+    </div>
+
+    <form class="search" id="search-form" autocomplete="off">
+      <label for="handle" class="sr-only">Your TikTok handle</label>
+      <span class="at">@</span>
+      <input id="handle" type="text" placeholder="your TikTok handle" autocapitalize="none" spellcheck="false">
+      <button type="submit">Check progress</button>
+    </form>
+    <p class="asof" id="asof"></p>
+  </div>
+</header>
+
+<main>
+  <section id="result" class="result" hidden></section>
+
+  <section class="card">
+    <h2>Creator Reward Pool</h2>
+    <p class="sub">Hit <strong>both</strong> the video and GMV milestone to unlock a cash reward. Limited spots per tier — first come, first qualified.</p>
+    <div class="table-wrap">
+      <table class="tiers" id="tier-table">
+        <thead><tr><th>Tier</th><th>Videos</th><th>GMV</th><th>Reward</th><th>Spots</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="tip">💡 Tip: the more you post, the higher the tier you can unlock.</p>
+  </section>
+
+  <section class="card links" id="links-card">
+    <a class="btn" id="sample-btn" target="_blank" rel="noopener">Request a sample</a>
+    <a class="btn btn-ghost" id="brief-btn" target="_blank" rel="noopener">Read the brief</a>
+  </section>
+
+  <section class="rules">
+    <div class="rule-box do"><h3>Do's</h3><ul id="dos"></ul></div>
+    <div class="rule-box dont"><h3>Don'ts</h3><ul id="donts"></ul></div>
+  </section>
+
+  <section class="fine">
+    <p>Numbers are estimates from TikTok Shop's creator report and update about once a week. GMV is creator-attributed GMV and may include refunds that haven't processed yet. Final tier placement and spots are confirmed by the Neuro team after the challenge closes.</p>
+    <p id="contact"></p>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
