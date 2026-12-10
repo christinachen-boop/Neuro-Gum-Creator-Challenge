@@ -24,7 +24,7 @@ window.CHALLENGE = {
   // Links — leave "" to hide the button.
   sampleRequestUrl: "",   // TODO: paste the sample request link
   briefUrl: "",           // TODO: paste the creator brief link
-  contactEmail: "christina.chen@pattern.com", // TODO: confirm
+  contactEmail: "christina.can@overcast.digital",
 
   dos: [
     "Tag @Neuro in all content",

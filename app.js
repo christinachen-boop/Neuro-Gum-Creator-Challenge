@@ -7,7 +7,8 @@
   const fmtDate = (s, opts) => new Date(s + "T12:00:00-08:00").toLocaleDateString("en-US", Object.assign({ timeZone: "America/Los_Angeles" }, opts));
   const clean = (s) => String(s || "").trim().replace(/^@+/, "").toLowerCase();
 
-  let DATA = null;          // { as_of, period_label, creators: [[handle, gmv, videos], ...] }
+  let DATA = null;
+  let loadFailed = false;          // { as_of, period_label, creators: [[handle, gmv, videos], ...] }
   let index = new Map();    // handle -> {gmv, videos}
   let tierCounts = {};      // tier name -> creators currently at that tier
 
@@ -126,7 +127,7 @@
     if (e) e.preventDefault();
     const h = clean($("handle").value);
     if (!h) return;
-    if (!DATA) { $("result").hidden = false; $("result").innerHTML = `<div class="card"><p>Loading data… try again in a second.</p></div>`; return; }
+    if (!DATA) { $("result").hidden = false; $("result").innerHTML = loadFailed ? `<div class="card"><p>Creator data isn't available right now. Please try again later.</p></div>` : `<div class="card"><p>Loading data… try again in a second.</p></div>`; return; }
     const url = new URL(location.href); url.searchParams.set("h", h); history.replaceState(null, "", url);
     renderResult(h);
     $("result").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -146,8 +147,8 @@
   }
 
   if (window.CREATOR_DATA) init(window.CREATOR_DATA);
-  else fetch("data/creators.json?v=" + Date.now())
+  else fetch("creators.json?v=" + Date.now())
     .then((r) => r.json())
     .then(init)
-    .catch(() => { $("asof").textContent = "Couldn't load creator data. Please refresh the page."; });
+    .catch(() => { loadFailed = true; $("asof").textContent = "Couldn't load creator data. Please refresh the page."; });
 })();
