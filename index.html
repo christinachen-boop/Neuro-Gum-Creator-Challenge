@@ -31,35 +31,63 @@
   </div>
 </header>
 
-<main>
-  <section id="result" class="result" hidden></section>
+<main class="layout">
+  <div class="col col-left">
+    <section id="result" class="result" hidden></section>
 
-  <section class="card">
-    <h2>Creator Reward Pool</h2>
-    <p class="sub">Hit <strong>both</strong> the video and GMV milestone to unlock a cash reward. Limited spots per tier — first come, first qualified.</p>
-    <div class="table-wrap">
-      <table class="tiers" id="tier-table">
-        <thead><tr><th>Tier</th><th>Videos</th><th>GMV</th><th>Reward</th><th>Spots</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
-    <p class="tip">💡 Tip: the more you post, the higher the tier you can unlock.</p>
-  </section>
+    <section class="card start">
+      <h2>Get Started</h2>
+      <p class="sub">Two steps before you post.</p>
+      <div class="steps">
+        <div class="step">
+          <span class="num">1</span>
+          <div class="step-body">
+            <h3>Request your sample</h3>
+            <p>Get Neuro Energy &amp; Focus Gum sent to you for free.</p>
+            <a class="btn" id="sample-btn" target="_blank" rel="noopener">Request a sample</a>
+          </div>
+        </div>
+        <div class="step">
+          <span class="num">2</span>
+          <div class="step-body">
+            <h3>Read the content brief</h3>
+            <p>Key talking points, approved claims, and what to avoid.</p>
+            <a class="btn btn-ghost" id="brief-btn" target="_blank" rel="noopener">Open the brief</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
 
-  <section class="card links" id="links-card">
-    <a class="btn" id="sample-btn" target="_blank" rel="noopener">Request a sample</a>
-    <a class="btn btn-ghost" id="brief-btn" target="_blank" rel="noopener">Read the brief</a>
-  </section>
+  <div class="col col-right">
+    <section class="card">
+      <h2>Creator Reward Pool</h2>
+      <p class="sub">Hit <strong>both</strong> the video and GMV milestone to unlock a cash reward. Limited spots per tier — first come, first qualified.</p>
+      <div class="table-wrap">
+        <table class="tiers" id="tier-table">
+          <thead><tr><th>Tier</th><th>Videos</th><th>GMV</th><th>Reward</th><th>Spots</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="tip">💡 Tip: the more you post, the higher the tier you can unlock.</p>
+    </section>
 
-  <section class="rules">
-    <div class="rule-box do"><h3>Do's</h3><ul id="dos"></ul></div>
-    <div class="rule-box dont"><h3>Don'ts</h3><ul id="donts"></ul></div>
-  </section>
+    <section class="card" id="videos-card">
+      <h2>🔥 Top Videos Right Now</h2>
+      <p class="sub">Need inspiration? These are performing best in the challenge. Tap to play.</p>
+      <div class="videos" id="videos"></div>
+    </section>
 
-  <section class="fine">
-    <p>Numbers are estimates from TikTok Shop's creator report and update about once a week. GMV is creator-attributed GMV and may include refunds that haven't processed yet. Final tier placement and spots are confirmed by the Neuro team after the challenge closes.</p>
-    <p id="contact"></p>
-  </section>
+    <section class="rules">
+      <div class="rule-box do"><h3>Do's</h3><ul id="dos"></ul></div>
+      <div class="rule-box dont"><h3>Don'ts</h3><ul id="donts"></ul></div>
+    </section>
+
+    <section class="fine">
+      <p>Numbers are estimates from TikTok Shop's creator report and update about once a week. GMV is creator-attributed GMV and may include refunds that haven't processed yet. Final tier placement and spots are confirmed by the Neuro team after the challenge closes.</p>
+      <p id="contact"></p>
+    </section>
+  </div>
 </main>
 
 <script src="config.js"></script>

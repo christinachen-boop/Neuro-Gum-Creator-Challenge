@@ -27,10 +27,32 @@
     daysLeft > 1 ? `${daysLeft} days left` :
     daysLeft === 1 ? "Last day!" : "Challenge ended";
 
-  const setLink = (id, url) => { const a = $(id); if (url) a.href = url; else a.remove(); };
+  const setLink = (id, url) => {
+    const a = $(id);
+    if (url) { a.href = url; }
+    else { a.removeAttribute("href"); a.classList.add("soon"); a.textContent = "Link coming soon"; a.setAttribute("aria-disabled", "true"); }
+  };
   setLink("sample-btn", C.sampleRequestUrl);
   setLink("brief-btn", C.briefUrl);
-  if (!C.sampleRequestUrl && !C.briefUrl) $("links-card").remove();
+
+  // ---------- Top videos (TikTok embedded player) ----------
+  const vids = (C.topVideos || []).map((v) => {
+    const m = String(v.url || "").match(/@([^/?#]+)\/video\/(\d+)/);
+    return m ? { handle: m[1], id: m[2], url: `https://www.tiktok.com/@${m[1]}/video/${m[2]}`, note: v.note || "" } : null;
+  }).filter(Boolean);
+  if (!vids.length) $("videos-card").remove();
+  else $("videos").innerHTML = vids.map((v, i) => `
+    <figure class="video">
+      <div class="rank">#${i + 1}</div>
+      <div class="frame">
+        <iframe src="https://www.tiktok.com/player/v1/${v.id}?music_info=1&description=1&rel=0" loading="lazy"
+          allow="fullscreen; encrypted-media; autoplay; picture-in-picture" allowfullscreen title="TikTok video by @${esc(v.handle)}"></iframe>
+      </div>
+      <figcaption>
+        <a href="${esc(v.url)}" target="_blank" rel="noopener">@${esc(v.handle)}</a>
+        ${v.note ? `<span>${esc(v.note)}</span>` : ""}
+      </figcaption>
+    </figure>`).join("");
 
   const fillList = (id, items) => { $(id).innerHTML = items.map((t) => `<li>${esc(t)}</li>`).join(""); };
   fillList("dos", C.dos || []);

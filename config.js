@@ -21,9 +21,15 @@ window.CHALLENGE = {
     { name: "Tier 1", videos: 4,  gmv: 10000, reward: 50,   spots: 30 }
   ],
 
-  // Links — leave "" to hide the button.
+  // Links — leave "" to show a "Link coming soon" placeholder.
   sampleRequestUrl: "",   // TODO: paste the sample request link
-  briefUrl: "",           // TODO: paste the creator brief link
+  briefUrl: "",           // TODO: paste the content brief link
+
+  // Top videos — paste TikTok video links, best first (3–5 recommended).
+  // "note" is optional text shown under the video.
+  topVideos: [
+    { url: "https://www.tiktok.com/@adams_dealss/video/7691356130152320287", note: "" }
+  ],
   contactEmail: "christina.can@overcast.digital",
 
   dos: [
