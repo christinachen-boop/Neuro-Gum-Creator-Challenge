@@ -45,7 +45,7 @@
     <figure class="video">
       <div class="rank">#${i + 1}</div>
       <div class="frame">
-        <iframe src="https://www.tiktok.com/player/v1/${v.id}?music_info=1&description=1&rel=0" loading="lazy"
+        <iframe src="https://www.tiktok.com/player/v1/${v.id}?music_info=0&description=0&rel=0&timestamp=0&native_context_menu=0" loading="lazy"
           allow="fullscreen; encrypted-media; autoplay; picture-in-picture" allowfullscreen title="TikTok video by @${esc(v.handle)}"></iframe>
       </div>
       <figcaption>
